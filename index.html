@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Molinillo ✿ Café & Plantas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Reenie+Beanie&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ══ CURSOR FLOR ══ -->
+  <div id="flower-cursor" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <g id="cursor-petals">
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#4ade80" opacity=".9"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#4ade80" opacity=".9" transform="rotate(45 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#86efac" opacity=".9" transform="rotate(90 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#86efac" opacity=".9" transform="rotate(135 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#4ade80" opacity=".9" transform="rotate(180 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#4ade80" opacity=".9" transform="rotate(225 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#86efac" opacity=".9" transform="rotate(270 20 20)"/>
+        <ellipse cx="20" cy="8"  rx="5" ry="9" fill="#86efac" opacity=".9" transform="rotate(315 20 20)"/>
+      </g>
+      <circle cx="20" cy="20" r="7" fill="#fbbf24"/>
+      <circle cx="20" cy="20" r="4" fill="#f59e0b"/>
+    </svg>
+  </div>
+
+  <!-- ══ TRAIL CANVAS ══ -->
+  <canvas id="trail-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══ NAVBAR ══ -->
+  <header>
+    <nav id="navbar">
+      <div class="nav-logo">
+        <span class="logo-leaf">🌿</span>
+        <span class="logo-word">Molinillo</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#nosotros"  class="nav-link">Nosotros</a></li>
+        <li><a href="#menu"      class="nav-link">Menú</a></li>
+        <li><a href="#galeria"   class="nav-link">Galería</a></li>
+        <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+        <li><a href="#contacto"  class="nav-link nav-cta">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <!-- Grid de hojas interactivas -->
+    <div class="leaf-grid" id="leafGrid" aria-hidden="true"></div>
+
+    <!-- Círculos de fondo que reaccionan al mouse -->
+    <div class="hero-orbs" aria-hidden="true">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hc-tag appear" style="--i:0">
+        <span class="tag-dot"></span> Jardín Vivo · Oaxaca
+      </div>
+
+      <h1 class="hero-h1 appear" style="--i:1">
+        <span class="h1-line l1">Café que</span>
+        <span class="h1-line l2">florece</span>
+        <span class="h1-line l3">contigo</span>
+      </h1>
+
+      <p class="hero-p appear" style="--i:2">
+        Mueve el cursor y descubre nuestro jardín 🌿<br>
+        Un rincón único de plantas, aromas y vida.
+      </p>
+
+      <div class="hero-btns appear" style="--i:3">
+        <a href="#menu"     class="gbtn solid">Ver menú ✦</a>
+        <a href="#nosotros" class="gbtn ghost">Conócenos</a>
+      </div>
+
+      <!-- Contador interactivo -->
+      <div class="hero-counters appear" style="--i:4">
+        <div class="hcount" data-target="50"  data-suffix="+"><span class="hc-n">0</span><span class="hc-l">Plantas</span></div>
+        <div class="hcount-sep">✦</div>
+        <div class="hcount" data-target="100" data-suffix="%"><span class="hc-n">0</span><span class="hc-l">Natural</span></div>
+        <div class="hcount-sep">✦</div>
+        <div class="hcount" data-target="5"   data-suffix="★"><span class="hc-n">0</span><span class="hc-l">Rating</span></div>
+      </div>
+    </div>
+
+    <!-- Planta 3D lateral -->
+    <div class="hero-plant appear" style="--i:2" id="heroPlant">
+      <div class="plant-pot">
+        <div class="pot-body">
+          <div class="pot-rim"></div>
+          <div class="pot-hole"></div>
+        </div>
+        <div class="plant-stems">
+          <div class="stem s1"><div class="leaf-end">🌿</div></div>
+          <div class="stem s2"><div class="leaf-end">🍃</div></div>
+          <div class="stem s3"><div class="leaf-end">🌱</div></div>
+          <div class="stem s4"><div class="leaf-end">🌿</div></div>
+          <div class="stem s5"><div class="leaf-end">🍃</div></div>
+        </div>
+      </div>
+      <div class="plant-shadow"></div>
+    </div>
+  </section>
+
+  <!-- ══ SCROLL TICKER ══ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tk-track">
+      <span>🌿 Café Especial</span><span class="tk-sep">◆</span>
+      <span>🌺 Flores Frescas</span><span class="tk-sep">◆</span>
+      <span>🌵 Suculentas</span><span class="tk-sep">◆</span>
+      <span>☕ Origen Oaxaca</span><span class="tk-sep">◆</span>
+      <span>🌸 Arreglos</span><span class="tk-sep">◆</span>
+      <span>🍃 Infusiones</span><span class="tk-sep">◆</span>
+      <span>🌿 Café Especial</span><span class="tk-sep">◆</span>
+      <span>🌺 Flores Frescas</span><span class="tk-sep">◆</span>
+      <span>🌵 Suculentas</span><span class="tk-sep">◆</span>
+      <span>☕ Origen Oaxaca</span><span class="tk-sep">◆</span>
+      <span>🌸 Arreglos</span><span class="tk-sep">◆</span>
+      <span>🍃 Infusiones</span><span class="tk-sep">◆</span>
+    </div>
+  </div>
+
+  <!-- ══ NOSOTROS ══ -->
+  <section id="nosotros">
+    <div class="container">
+
+      <div class="sec-label reveal">✦ Nuestra historia</div>
+      <h2 class="sec-title reveal">Un espacio<br><em>lleno de vida</em></h2>
+
+      <div class="nos-layout">
+
+        <!-- Tarjeta grande con hover 3D -->
+        <div class="nos-big-card reveal" id="tiltCard">
+          <div class="nbc-glow"></div>
+          <div class="nbc-content">
+            <div class="nbc-icon">🌿</div>
+            <h3>¿Quiénes somos?</h3>
+            <p>En <strong>Molinillo</strong> nació la idea de crear un espacio donde el café de especialidad y las plantas convivan en perfecta armonía. Un lugar vivo, cambiante, que crece contigo.</p>
+            <p>Cada planta tiene su historia. Cada taza, su ritual. Juntos crean algo único. 💚</p>
+          </div>
+          <div class="nbc-deco">
+            <span class="nd1">🌺</span>
+            <span class="nd2">✿</span>
+            <span class="nd3">🌿</span>
+          </div>
+        </div>
+
+        <!-- Grid de servicios hover-reveal -->
+        <div class="nos-services">
+          <div class="nserv reveal" style="--delay:.05s" data-hover="Café de origen oaxaqueño preparado con técnica y amor ☕">
+            <span class="ns-ico">☕</span>
+            <strong>Café Especial</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+          <div class="nserv reveal" style="--delay:.1s" data-hover="Más de 50 variedades de plantas de interior y exterior 🌵">
+            <span class="ns-ico">🌵</span>
+            <strong>Plantas</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+          <div class="nserv reveal" style="--delay:.15s" data-hover="Arreglos florales para eventos, regalos y decoración 🌸">
+            <span class="ns-ico">🌸</span>
+            <strong>Flores</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+          <div class="nserv reveal" style="--delay:.2s" data-hover="Infusiones artesanales con hierbas de nuestra huerta 🫖">
+            <span class="ns-ico">🫖</span>
+            <strong>Infusiones</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+          <div class="nserv reveal" style="--delay:.25s" data-hover="Desayunos, comidas y postres con ingredientes frescos 🥗">
+            <span class="ns-ico">🥗</span>
+            <strong>Cocina</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+          <div class="nserv reveal" style="--delay:.3s" data-hover="Canastas, souvenirs y regalos con plantas y café 🎁">
+            <span class="ns-ico">🎁</span>
+            <strong>Regalos</strong>
+            <div class="ns-reveal-text"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENÚ ══ -->
+  <section id="menu">
+    <div class="container">
+      <div class="sec-label light reveal">✦ Para cada antojo</div>
+      <h2 class="sec-title light reveal">Nuestro <em>Menú</em></h2>
+
+      <div class="menu-tabs reveal" role="tablist">
+        <button class="mtab active" data-tab="desayunos" role="tab">🌅 Desayunos</button>
+        <button class="mtab" data-tab="comidas"   role="tab">🌿 Comidas</button>
+        <button class="mtab" data-tab="bebidas"   role="tab">☕ Bebidas</button>
+        <button class="mtab" data-tab="postres"   role="tab">🍰 Postres</button>
+      </div>
+
+      <div class="mpanel active" id="tab-desayunos" role="tabpanel">
+        <div class="mgrid">
+          <div class="mcard star reveal"><div class="mc-e">🥞</div><div class="mc-b"><div class="mc-t"><h3>Hot Cakes Verdes</h3><span>$85</span></div><p>Espinaca, maple, frutos rojos y crema batida. Nuestra estrella. ⭐</p></div></div>
+          <div class="mcard reveal" style="--delay:.07s"><div class="mc-e">🥑</div><div class="mc-b"><div class="mc-t"><h3>Tostadas de Aguacate</h3><span>$75</span></div><p>Pan artesanal, aguacate, microgreens y aderezo de limón.</p></div></div>
+          <div class="mcard reveal" style="--delay:.1s"><div class="mc-e">🍳</div><div class="mc-b"><div class="mc-t"><h3>Desayuno Completo</h3><span>$110</span></div><p>Huevos, frijoles, fruta, pan y café o jugo natural.</p></div></div>
+          <div class="mcard reveal" style="--delay:.13s"><div class="mc-e">🥣</div><div class="mc-b"><div class="mc-t"><h3>Bowl de Granola</h3><span>$65</span></div><p>Yogurt, granola artesanal, miel, plátano y fresas.</p></div></div>
+          <div class="mcard reveal" style="--delay:.16s"><div class="mc-e">🫔</div><div class="mc-b"><div class="mc-t"><h3>Wrap Matutino</h3><span>$90</span></div><p>Tortilla, huevo, espinacas, champiñones y queso panela.</p></div></div>
+          <div class="mcard reveal" style="--delay:.19s"><div class="mc-e">🧇</div><div class="mc-b"><div class="mc-t"><h3>Waffles Tropicales</h3><span>$95</span></div><p>Mango, coco rallado, chantilly y syrup de maracuyá.</p></div></div>
+        </div>
+      </div>
+
+      <div class="mpanel" id="tab-comidas" role="tabpanel">
+        <div class="mgrid">
+          <div class="mcard star reveal"><div class="mc-e">🥗</div><div class="mc-b"><div class="mc-t"><h3>Ensalada Molinillo</h3><span>$105</span></div><p>Lechugas, germinados, pepino, zanahoria y aderezo de hierbas. ⭐</p></div></div>
+          <div class="mcard reveal" style="--delay:.07s"><div class="mc-e">🌮</div><div class="mc-b"><div class="mc-t"><h3>Tacos de Champiñones</h3><span>$95</span></div><p>Al ajillo con guacamole, cilantro y cebolla morada. 🌱</p></div></div>
+          <div class="mcard reveal" style="--delay:.1s"><div class="mc-e">🥘</div><div class="mc-b"><div class="mc-t"><h3>Bowl Verde</h3><span>$120</span></div><p>Arroz integral, espinacas, garbanzo y tahini de hierbas.</p></div></div>
+          <div class="mcard reveal" style="--delay:.13s"><div class="mc-e">🥪</div><div class="mc-b"><div class="mc-t"><h3>Sándwich Jardinero</h3><span>$98</span></div><p>Brie, rúcula, aguacate y pesto de albahaca fresca.</p></div></div>
+          <div class="mcard reveal" style="--delay:.16s"><div class="mc-e">🍜</div><div class="mc-b"><div class="mc-t"><h3>Sopa del Día</h3><span>$70</span></div><p>Vegetales de temporada. ¡Pregunta cuál es hoy! 🌿</p></div></div>
+          <div class="mcard reveal" style="--delay:.19s"><div class="mc-e">🫕</div><div class="mc-b"><div class="mc-t"><h3>Cazuela de Verduras</h3><span>$115</span></div><p>Calabaza, zanahoria, chayote y hierbas con arroz.</p></div></div>
+        </div>
+      </div>
+
+      <div class="mpanel" id="tab-bebidas" role="tabpanel">
+        <div class="mgrid">
+          <div class="mcard star reveal"><div class="mc-e">☕</div><div class="mc-b"><div class="mc-t"><h3>Café Molinillo</h3><span>$55</span></div><p>Blend exclusivo oaxaqueño en V60. Notas a chocolate y frutos rojos. ⭐</p></div></div>
+          <div class="mcard reveal" style="--delay:.07s"><div class="mc-e">🍵</div><div class="mc-b"><div class="mc-t"><h3>Matcha Latte</h3><span>$65</span></div><p>Matcha ceremonial con leche de avena y vainilla. 🌱</p></div></div>
+          <div class="mcard reveal" style="--delay:.1s"><div class="mc-e">🫖</div><div class="mc-b"><div class="mc-t"><h3>Infusión de la Huerta</h3><span>$45</span></div><p>Manzanilla, menta, hierba buena y lavanda artesanal.</p></div></div>
+          <div class="mcard reveal" style="--delay:.13s"><div class="mc-e">🥛</div><div class="mc-b"><div class="mc-t"><h3>Cappuccino de Horchata</h3><span>$60</span></div><p>Espresso doble con horchata de arroz y canela.</p></div></div>
+          <div class="mcard reveal" style="--delay:.16s"><div class="mc-e">🍋</div><div class="mc-b"><div class="mc-t"><h3>Agua Fresca del Día</h3><span>$35</span></div><p>Frutas frescas de temporada. Sin azúcar refinada.</p></div></div>
+          <div class="mcard reveal" style="--delay:.19s"><div class="mc-e">🧋</div><div class="mc-b"><div class="mc-t"><h3>Café Verde Frío</h3><span>$70</span></div><p>Cold brew, spirulina, coco y agave. Energizante! 🌱</p></div></div>
+        </div>
+      </div>
+
+      <div class="mpanel" id="tab-postres" role="tabpanel">
+        <div class="mgrid">
+          <div class="mcard star reveal"><div class="mc-e">🍰</div><div class="mc-b"><div class="mc-t"><h3>Pay de Matcha</h3><span>$75</span></div><p>Base de galleta, crema de queso y pétalos comestibles. ⭐</p></div></div>
+          <div class="mcard reveal" style="--delay:.07s"><div class="mc-e">🧁</div><div class="mc-b"><div class="mc-t"><h3>Cupcake Jardín</h3><span>$55</span></div><p>Vainilla con flores de azúcar decoradas a mano.</p></div></div>
+          <div class="mcard reveal" style="--delay:.1s"><div class="mc-e">🍫</div><div class="mc-b"><div class="mc-t"><h3>Brownie de Café</h3><span>$60</span></div><p>Espresso, nueces y flor de sal. Servido tibio.</p></div></div>
+          <div class="mcard reveal" style="--delay:.13s"><div class="mc-e">🫐</div><div class="mc-b"><div class="mc-t"><h3>Cheesecake de Temporada</h3><span>$80</span></div><p>Horneado con coulis de frutos rojos de temporada.</p></div></div>
+        </div>
+      </div>
+
+      <p class="menu-note reveal">🌿 Todo con ingredientes frescos · Pregunta por opciones veganas o sin gluten</p>
+    </div>
+  </section>
+
+  <!-- ══ GALERÍA INTERACTIVA ══ -->
+  <section id="galeria">
+    <div class="container">
+      <div class="sec-label reveal">✦ Nuestro mundo</div>
+      <h2 class="sec-title reveal">Galería <em>Viva</em></h2>
+
+      <!-- Galería con hover 3D flip -->
+      <div class="gal-grid reveal">
+        <div class="gal-card" data-color="#bbf7d0">
+          <div class="gc-front"><span>🌵</span><p>Suculentas</p></div>
+          <div class="gc-back"><p>Más de 30 variedades de cactus y suculentas para llevar a casa 🌵</p></div>
+        </div>
+        <div class="gal-card tall" data-color="#fef9c3">
+          <div class="gc-front"><span>☕</span><p>Café</p></div>
+          <div class="gc-back"><p>Café de especialidad de origen oaxaqueño preparado con técnica ☕</p></div>
+        </div>
+        <div class="gal-card" data-color="#fce7f3">
+          <div class="gc-front"><span>🌸</span><p>Flores</p></div>
+          <div class="gc-back"><p>Arreglos florales frescos para cualquier ocasión especial 🌸</p></div>
+        </div>
+        <div class="gal-card" data-color="#d1fae5">
+          <div class="gc-front"><span>🌿</span><p>Plantas</p></div>
+          <div class="gc-back"><p>Plantas tropicales y de interior para transformar tu espacio 🌿</p></div>
+        </div>
+        <div class="gal-card wide" data-color="#dbeafe">
+          <div class="gc-front"><span>🌺</span><p>Arreglos Florales</p></div>
+          <div class="gc-back"><p>Diseñamos arreglos únicos inspirados en los colores de Oaxaca 🌺</p></div>
+        </div>
+        <div class="gal-card tall" data-color="#ede9fe">
+          <div class="gc-front"><span>🫖</span><p>Infusiones</p></div>
+          <div class="gc-back"><p>Infusiones artesanales de hierbas cultivadas en nuestra huerta 🫖</p></div>
+        </div>
+        <div class="gal-card" data-color="#ffedd5">
+          <div class="gc-front"><span>🌻</span><p>Girasoles</p></div>
+          <div class="gc-back"><p>Girasoles frescos toda la semana, símbolo de alegría 🌻</p></div>
+        </div>
+      </div>
+
+      <div class="gal-hint reveal">✦ Pasa el cursor sobre cada card para descubrir más ✦</div>
+    </div>
+  </section>
+
+  <!-- ══ UBICACIÓN ══ -->
+  <section id="ubicacion">
+    <div class="container">
+      <div class="sec-label light reveal">✦ Visítanos</div>
+      <h2 class="sec-title light reveal">¿Dónde <em>estamos?</em></h2>
+
+      <div class="ub-grid">
+        <div class="ub-map-card reveal">
+          <div class="umc-pulse">
+            <div class="umc-dot"></div>
+          </div>
+          <div class="umc-info">
+            <div class="umc-pin">📍</div>
+            <p>¡Estamos en Oaxaca!</p>
+            <a href="https://www.instagram.com/molinillo_cafeplantas_y_mas/" target="_blank" rel="noopener noreferrer" class="gbtn solid sm">Ver en Instagram</a>
+          </div>
+          <!-- Plantas decorativas del mapa -->
+          <div class="map-plants">
+            <span class="mp" style="--x:10%;--y:15%;--r:-10deg">🌿</span>
+            <span class="mp" style="--x:80%;--y:20%;--r:15deg">🌺</span>
+            <span class="mp" style="--x:15%;--y:75%;--r:20deg">🌸</span>
+            <span class="mp" style="--x:75%;--y:70%;--r:-8deg">🌻</span>
+          </div>
+        </div>
+
+        <div class="ub-info-stack">
+          <div class="ubi reveal" style="--delay:.1s">
+            <div class="ubi-icon green">📍</div>
+            <div><h4>Dirección</h4><p>Consúltanos en Instagram para la dirección exacta</p><strong>@molinillo_cafeplantas_y_mas</strong></div>
+          </div>
+          <div class="ubi reveal" style="--delay:.2s">
+            <div class="ubi-icon lime">📱</div>
+            <div><h4>WhatsApp & Redes</h4><p>DM en Instagram o WhatsApp para reservas y pedidos</p></div>
+          </div>
+          <div class="ubi reveal" style="--delay:.3s">
+            <div class="ubi-icon emerald">🚗</div>
+            <div><h4>Cómo llegar</h4><p>Estacionamiento disponible · Acceso en transporte público 🚌</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACTO ══ -->
+  <section id="contacto">
+    <div class="container">
+      <div class="sec-label reveal">✦ Hablemos</div>
+      <h2 class="sec-title reveal">Contacto & <em>Horarios</em></h2>
+
+      <div class="ct-grid">
+
+        <!-- Horarios con barra de progreso animada -->
+        <div class="ct-hours reveal">
+          <h3>🕐 Horarios</h3>
+          <div class="hour-list">
+            <div class="hour-row" data-pct="80"><span>Lunes</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">9–19h</span></div>
+            <div class="hour-row" data-pct="80"><span>Martes</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">9–19h</span></div>
+            <div class="hour-row" data-pct="80"><span>Miércoles</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">9–19h</span></div>
+            <div class="hour-row" data-pct="80"><span>Jueves</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">9–19h</span></div>
+            <div class="hour-row" data-pct="92"><span>Viernes</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">9–20h</span></div>
+            <div class="hour-row" data-pct="100"><span>Sábado</span><div class="hr-bar"><div class="hr-fill"></div></div><span class="hr-t open">10–20h</span></div>
+            <div class="hour-row" data-pct="0"><span>Domingo</span><div class="hr-bar"><div class="hr-fill closed"></div></div><span class="hr-t closed">Cerrado</span></div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="ct-form reveal" style="--delay:.15s">
+          <h3>📬 Escríbenos</h3>
+          <form id="contactForm" novalidate>
+            <div class="fg">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas? 👋" required/>
+            </div>
+            <div class="fg-row">
+              <div class="fg">
+                <label for="tel">WhatsApp</label>
+                <input type="tel" id="tel" name="tel" placeholder="+52 000 000 0000"/>
+              </div>
+              <div class="fg">
+                <label for="asunto">¿En qué te ayudamos?</label>
+                <select id="asunto" name="asunto">
+                  <option value="">Elige...</option>
+                  <option>Plantas</option>
+                  <option>Reservar mesa</option>
+                  <option>Arreglo floral</option>
+                  <option>Pedido especial</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg">
+              <label for="msg">Mensaje</label>
+              <textarea id="msg" name="msg" placeholder="Cuéntanos... 🌿" required></textarea>
+            </div>
+            <button type="submit" class="gbtn solid full">✿ Enviar mensaje</button>
+          </form>
+        </div>
+
+        <!-- Redes -->
+        <div class="ct-redes reveal" style="--delay:.3s">
+          <h3>🌐 Encuéntranos</h3>
+          <a href="https://www.instagram.com/molinillo_cafeplantas_y_mas/" target="_blank" rel="noopener noreferrer" class="red-btn ig">
+            <span>📸</span><div><strong>Instagram</strong><small>@molinillo_cafeplantas_y_mas</small></div>
+          </a>
+          <a href="#" class="red-btn wa">
+            <span>💬</span><div><strong>WhatsApp</strong><small>Escríbenos directo</small></div>
+          </a>
+          <div class="servicios-list">
+            <h4>Ofrecemos</h4>
+            <ul>
+              <li>🌼 Arreglos florales</li>
+              <li>🌿 Plantas nativas</li>
+              <li>☕ Café de especialidad</li>
+              <li>🫖 Infusiones artesanales</li>
+              <li>🎁 Canastas de regalo</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER CON CHIHUAHUA ══ -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="ft-brand">
+          <div class="ft-logo">✿ Molinillo</div>
+          <p>Café · Plantas · & Más</p>
+        </div>
+        <nav class="ft-nav" aria-label="Footer">
+          <a href="#nosotros">Nosotros</a>
+          <a href="#menu">Menú</a>
+          <a href="#galeria">Galería</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="ft-social">
+          <a href="https://www.instagram.com/molinillo_cafeplantas_y_mas/" target="_blank" rel="noopener noreferrer" class="fts" aria-label="Instagram">📸</a>
+          <a href="#" class="fts" aria-label="WhatsApp">💬</a>
+          <a href="#ubicacion" class="fts" aria-label="Mapa">📍</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ZONA CHIHUAHUA ══ -->
+    <div class="chihuahua-zone" id="chihuahuaZone">
+      <!-- Suelo con pasto -->
+      <div class="ground">
+        <div class="grass-strip">
+          <div class="grass-blades" id="grassBlade"></div>
+        </div>
+      </div>
+
+      <!-- CHIHUAHUA SVG ANIMADO -->
+      <div class="chihuahua-wrap" id="chihuahua" title="¡Hazme clic! 🐕">
+
+        <!-- CHIHUAHUA CABEZA DE MANZANA — rediseñada -->
+        <svg class="chi-svg" id="chiSvg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Gradiente piel crema-dorada -->
+            <radialGradient id="skinGrad" cx="50%" cy="40%" r="55%">
+              <stop offset="0%"   stop-color="#F5D5A8"/>
+              <stop offset="60%"  stop-color="#E8B87A"/>
+              <stop offset="100%" stop-color="#C8904A"/>
+            </radialGradient>
+            <!-- Gradiente piel oscura orejas/lomo -->
+            <radialGradient id="darkSkin" cx="50%" cy="30%" r="60%">
+              <stop offset="0%"  stop-color="#D4A567"/>
+              <stop offset="100%" stop-color="#A8733A"/>
+            </radialGradient>
+            <!-- Suéter rosa -->
+            <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#F472B6"/>
+              <stop offset="50%"  stop-color="#EC4899"/>
+              <stop offset="100%" stop-color="#DB2777"/>
+            </linearGradient>
+            <!-- Ojo -->
+            <radialGradient id="eyeGrad" cx="35%" cy="30%" r="65%">
+              <stop offset="0%"  stop-color="#3D1A0A"/>
+              <stop offset="60%" stop-color="#1A0800"/>
+              <stop offset="100%" stop-color="#0A0400"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Sombra suelo -->
+          <ellipse cx="70" cy="147" rx="34" ry="5" fill="rgba(0,0,0,.18)"/>
+
+          <!-- ── COLA (detrás del cuerpo) ── -->
+          <path id="chiTail" d="M 100 100 Q 122 88 126 72 Q 128 60 118 56"
+                stroke="#C8904A" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- pelo cola -->
+          <path d="M 100 100 Q 124 86 128 70 Q 130 58 120 54"
+                stroke="#E8B87A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+
+          <!-- ── SUÉTER / CUERPO ── -->
+          <!-- Cuerpo principal con suéter rosa -->
+          <ellipse cx="70" cy="108" rx="36" ry="28" fill="url(#sweaterGrad)"/>
+          <!-- Textura suéter — líneas horizontales sutiles -->
+          <ellipse cx="70" cy="105" rx="35" ry="6"  fill="rgba(255,255,255,.07)"/>
+          <ellipse cx="70" cy="112" rx="34" ry="5"  fill="rgba(255,255,255,.05)"/>
+          <ellipse cx="70" cy="119" rx="32" ry="5"  fill="rgba(255,255,255,.07)"/>
+          <!-- Borde cuello suéter -->
+          <ellipse cx="70" cy="86"  rx="18" ry="7"  fill="#F9A8D4" opacity=".7"/>
+
+          <!-- Patas traseras (debajo suéter) -->
+          <rect x="43" y="126" width="13" height="18" rx="6.5" fill="#C8904A"/>
+          <rect x="60" y="128" width="13" height="16" rx="6.5" fill="#C8904A"/>
+          <ellipse cx="49.5" cy="144" rx="9"   ry="5" fill="#A8733A"/>
+          <ellipse cx="66.5" cy="144" rx="9"   ry="5" fill="#A8733A"/>
+          <!-- deditos -->
+          <ellipse cx="45"   cy="145" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="50"   cy="146" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="55"   cy="146" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="62"   cy="145" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="67"   cy="146" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="72"   cy="146" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+
+          <!-- Patas delanteras saliendo del suéter -->
+          <rect x="78" y="122" width="13" height="20" rx="6.5" fill="#EC4899"/>
+          <rect x="95" y="122" width="13" height="20" rx="6.5" fill="#EC4899"/>
+          <ellipse cx="84.5" cy="142" rx="9" ry="5" fill="#A8733A"/>
+          <ellipse cx="101.5" cy="142" rx="9" ry="5" fill="#A8733A"/>
+          <ellipse cx="80"  cy="143" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="85"  cy="144" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="90"  cy="144" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="97"  cy="143" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="102" cy="144" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+          <ellipse cx="107" cy="144" rx="3" ry="2" fill="#8B5E2A" opacity=".6"/>
+
+          <!-- ── CUELLO ── -->
+          <ellipse cx="70" cy="82" rx="16" ry="11" fill="url(#skinGrad)"/>
+
+          <!-- ── OREJAS (detrás de cabeza) ── -->
+          <!-- oreja izquierda — triangular ancha, pegada a lados de la cabeza -->
+          <ellipse id="chiEarL" cx="44" cy="52" rx="14" ry="18" fill="url(#darkSkin)" transform="rotate(-18 44 52)"/>
+          <ellipse cx="44" cy="55" rx="8"  ry="12" fill="#F5C9A0" opacity=".5"  transform="rotate(-18 44 55)"/>
+          <!-- oreja derecha -->
+          <ellipse id="chiEarR" cx="96" cy="52" rx="14" ry="18" fill="url(#darkSkin)" transform="rotate(18 96 52)"/>
+          <ellipse cx="96" cy="55" rx="8"  ry="12" fill="#F5C9A0" opacity=".5"  transform="rotate(18 96 55)"/>
+
+          <!-- ── CABEZA — muy redonda, tipo manzana ── -->
+          <!-- cúpula pronunciada -->
+          <ellipse id="chiHead" cx="70" cy="50" rx="28" ry="30" fill="url(#skinGrad)"/>
+          <!-- highlight cúpula -->
+          <ellipse cx="60" cy="36" rx="10" ry="7" fill="rgba(255,255,255,.18)" transform="rotate(-15 60 36)"/>
+          <!-- mejillas rellenas -->
+          <ellipse cx="48" cy="62" rx="10" ry="8" fill="#F0C080" opacity=".5"/>
+          <ellipse cx="92" cy="62" rx="10" ry="8" fill="#F0C080" opacity=".5"/>
+          <!-- rubor mejillas -->
+          <ellipse cx="47" cy="65" rx="8"  ry="5" fill="#F9A8D4" opacity=".45"/>
+          <ellipse cx="93" cy="65" rx="8"  ry="5" fill="#F9A8D4" opacity=".45"/>
+
+          <!-- ── HOCICO CORTO ── -->
+          <!-- muzzle muy compacto -->
+          <ellipse cx="70" cy="68" rx="13" ry="9" fill="#E8A060"/>
+          <ellipse cx="70" cy="66" rx="11" ry="7" fill="#F0B878" opacity=".7"/>
+
+          <!-- ── NARIZ GRANDE Y OSCURA ── -->
+          <ellipse cx="70" cy="63" rx="8" ry="6" fill="#1A0808"/>
+          <!-- highlight nariz -->
+          <ellipse cx="67" cy="61" rx="3" ry="2" fill="rgba(255,255,255,.25)"/>
+          <!-- fosas nasales -->
+          <ellipse cx="66.5" cy="64" rx="2.2" ry="1.5" fill="#0A0404"/>
+          <ellipse cx="73.5" cy="64" rx="2.2" ry="1.5" fill="#0A0404"/>
+
+          <!-- ── OJOS GRANDES (característica cabeza de manzana) ── -->
+          <!-- órbita sombra ojo izq -->
+          <ellipse cx="55" cy="52" rx="11" ry="11" fill="rgba(0,0,0,.12)"/>
+          <!-- globo ocular izq -->
+          <circle cx="55" cy="52" r="9.5" fill="url(#eyeGrad)"/>
+          <!-- iris castaño -->
+          <circle cx="55" cy="52" r="7"   fill="#3D1A0A"/>
+          <!-- pupila -->
+          <circle cx="55" cy="52" r="5"   fill="#0D0503"/>
+          <!-- brillo principal -->
+          <circle cx="51.5" cy="48.5" r="2.8" fill="rgba(255,255,255,.88)"/>
+          <!-- brillo secundario -->
+          <circle cx="58"   cy="56"   r="1.2" fill="rgba(255,255,255,.4)"/>
+          <!-- borde ojo -->
+          <circle cx="55" cy="52" r="9.5" fill="none" stroke="#0A0404" stroke-width=".8"/>
+
+          <!-- órbita sombra ojo der -->
+          <ellipse cx="85" cy="52" rx="11" ry="11" fill="rgba(0,0,0,.12)"/>
+          <!-- globo ocular der -->
+          <circle cx="85" cy="52" r="9.5" fill="url(#eyeGrad)"/>
+          <circle cx="85" cy="52" r="7"   fill="#3D1A0A"/>
+          <circle cx="85" cy="52" r="5"   fill="#0D0503"/>
+          <circle cx="81.5" cy="48.5" r="2.8" fill="rgba(255,255,255,.88)"/>
+          <circle cx="88"   cy="56"   r="1.2" fill="rgba(255,255,255,.4)"/>
+          <circle cx="85" cy="52" r="9.5" fill="none" stroke="#0A0404" stroke-width=".8"/>
+
+          <!-- ── CEJAS expresivas ── -->
+          <path d="M 47 41 Q 55 37 62 41" stroke="#A0622A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M 77 41 Q 85 37 93 41" stroke="#A0622A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+          <!-- ── BOCA / SONRISA ── -->
+          <!-- línea central -->
+          <path d="M 65 70 L 75 70" stroke="#9B5A28" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- sonrisa -->
+          <path id="chiMouth" d="M 63 71 Q 70 77 77 71" stroke="#9B5A28" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- Lengua (oculta por defecto) -->
+          <path id="chiTongue" d="M 66 73 Q 70 80 74 73 Q 72 84 70 84 Q 68 84 66 73 Z"
+                fill="#F87171" opacity="0" stroke="#E05555" stroke-width=".8"/>
+
+          <!-- ── COLLAR verde con etiqueta ── -->
+          <rect x="56" y="74" width="28" height="6" rx="3" fill="#16a34a"/>
+          <!-- textura collar -->
+          <rect x="59" y="75" width="4" height="4" rx="1" fill="rgba(255,255,255,.2)"/>
+          <rect x="65" y="75" width="4" height="4" rx="1" fill="rgba(255,255,255,.2)"/>
+          <rect x="71" y="75" width="4" height="4" rx="1" fill="rgba(255,255,255,.2)"/>
+          <rect x="77" y="75" width="4" height="4" rx="1" fill="rgba(255,255,255,.2)"/>
+          <!-- etiqueta hueso -->
+          <ellipse cx="70" cy="82" rx="5" ry="4" fill="#fbbf24"/>
+          <ellipse cx="70" cy="82" rx="3" ry="2.5" fill="#f59e0b"/>
+          <text x="70" y="83.5" text-anchor="middle" font-size="3" fill="#78350f" font-family="sans-serif" font-weight="bold">🦴</text>
+
+          <!-- ── BIGOTES ── -->
+          <line x1="40" y1="66" x2="57" y2="67" stroke="rgba(255,255,255,.6)" stroke-width=".9" stroke-linecap="round"/>
+          <line x1="40" y1="69" x2="57" y2="69" stroke="rgba(255,255,255,.5)" stroke-width=".8" stroke-linecap="round"/>
+          <line x1="83" y1="67" x2="100" y2="66" stroke="rgba(255,255,255,.6)" stroke-width=".9" stroke-linecap="round"/>
+          <line x1="83" y1="69" x2="100" y2="69" stroke="rgba(255,255,255,.5)" stroke-width=".8" stroke-linecap="round"/>
+
+        </svg>
+
+        <!-- Burbuja de diálogo -->
+        <div class="chi-bubble" id="chiBubble">
+          <span id="chiMsg">¡Hola! 👋 Soy Frijol</span>
+          <div class="bubble-tail"></div>
+        </div>
+      </div>
+
+      <!-- Flores y mariposas decorativas del suelo -->
+      <div class="ground-deco" aria-hidden="true">
+        <span class="gd gd1">🌸</span>
+        <span class="gd gd2">🌼</span>
+        <span class="gd gd3">🌺</span>
+        <span class="gd gd4">🦋</span>
+        <span class="gd gd5">🌸</span>
+        <span class="gd gd6">☕</span>
+        <span class="gd gd7">🌿</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Molinillo Café, Plantas & Más · Frijol te manda saludos 🐕💚</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
